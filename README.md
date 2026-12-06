@@ -127,11 +127,14 @@ bash scripts/eval_skillfree.sh --checkpoint <path_to_checkpoint> --benchmark web
 If you find OVCSD useful in your research, please consider citing our paper:
 
 ```bibtex
-@inproceedings{xia2027ovcsd,
-  title     = {From Scoring to Acting: Outcome-Verified Comparative Self-Distillation for LLM Agents},
-  author    = {Xia, Xu and Piao, Jinghua and Yang, Min and Chen, Jiaju and Lan, Xiaochong and Li, Yong},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
-  year      = {2027}
+@misc{xia2026scoringactingoutcomeverifiedcomparative,
+      title={From Scoring to Acting: Outcome-Verified Comparative Self-Distillation for LLM Agents}, 
+      author={Xu Xia and Jinghua Piao and Min Yang and Xiaochong Lan and Jiaju Chen and Yong Li},
+      year={2026},
+      eprint={2607.27937},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2607.27937}, 
 }
 ```
 
