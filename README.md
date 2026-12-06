@@ -32,9 +32,9 @@ We introduce **Outcome-Verified Comparative Self-Distillation (OVCSD)**, an on-p
   <img src="assets/overview.png" width="96%" alt="OVCSD Framework Overview"/>
 </p>
 
-1. **Prefix-Tree Recovery & Adaptive Backtracking**: Triggered exclusively on zero-signal all-failure student rollout groups ($\widehat{A}_i = 0$), OVCSD aggregates canonicalized failed trajectories into a prefix tree, restores deep shared student states to preserve valid progress, invokes a skill-conditioned view $\pi_{\bar\theta}^T$ of the same frozen snapshot, backtracks to shallower ancestors when deep recovery fails, and retains **only continuations verified by terminal task success**.
+1. **Prefix-Tree Recovery & Adaptive Backtracking**: Triggered exclusively on zero-signal all-failure student rollout groups ($`\widehat{A}_i = 0`$) , OVCSD aggregates canonicalized failed trajectories into a prefix tree, restores deep shared student states to preserve valid progress, invokes a skill-conditioned view $`\pi_{\bar\theta}^T`$ of the same frozen snapshot, backtracks to shallower ancestors when deep recovery fails, and retains **only continuations verified by terminal task success**.
 2. **Bounded Local Contrast at the First Aligned Divergence**: Rather than imitating verified trajectories uniformly, OVCSD locates each verified branch's first state-aligned divergence $(v, d)$ against failed student branches and applies clip-bounded, zero-mean, unit-variance comparative updates ($A_{v,d}^T = c_A\sqrt{m_{v,d}}$, $A_{v,d,i}^S = -c_A/\sqrt{m_{v,d}}$) under the skill-free policy $\pi_\theta^S$.
-3. **Conditional Top-$k$ Suffix Distillation**: Strictly after the divergence step, OVCSD distills downstream completion behavior via exact forward KL over the teacher's top-$k$ tokens plus a residual-probability bucket. At inference time, $\pi_\theta^S$ operates **standalone with zero skill retrieval**.
+3. **Conditional Top-$`k`$ Suffix Distillation**: Strictly after the divergence step, OVCSD distills downstream completion behavior via exact forward KL over the teacher's top-$`k`$ tokens plus a residual-probability bucket. At inference time, $\pi_\theta^S$ operates **standalone with zero skill retrieval**.
 
 ---
 
@@ -100,7 +100,7 @@ Set up the **ALFWorld** (`valid_seen` & training environments) and **WebShop** i
 Key OVCSD hyperparameters (shared across Qwen3-1.7B, Qwen2.5-3B, and Qwen2.5-7B):
 - Group size $K = 8$, minimum shared-prefix support $m_{\min} = 2$
 - Non-root teacher budget $N_T(v) = 4$, root fallback budget $N_T(v_{\mathrm{root}}) = 1$
-- Loss weights $\alpha_{\mathrm{div}} = 1.0$, $\lambda_{\mathrm{suf}} = 0.05$, local advantage scale $c_A = 1.0$, suffix top-$k = 64$, reference KL $\beta = 0.01$
+- Loss weights $\alpha_{\mathrm{div}} = 1.0$, $\lambda_{\mathrm{suf}} = 0.05$, local advantage scale $c_A = 1.0$, suffix top-$`k = 64`$, reference KL $\beta = 0.01$
 
 ```bash
 # Train OVCSD on ALFWorld (e.g., Qwen3-1.7B)
