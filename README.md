@@ -3,7 +3,7 @@
 # From Scoring to Acting: Outcome-Verified Comparative Self-Distillation for LLM Agents
 
 [![Conference](https://img.shields.io/badge/AAAI-2027-blue.svg)](https://aaai.org/)
-[![arXiv](https://img.shields.io/badge/arXiv-Paper-b31b1b.svg)](#citation)
+[![arXiv](https://img.shields.io/badge/arXiv-Paper-b31b1b.svg)](https://arxiv.org/abs/2607.27937)
 [![Code](https://img.shields.io/badge/GitHub-OVCSD-181717.svg?logo=github)](https://github.com/shane990928-xia/OVCSD)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 
@@ -139,4 +139,4 @@ If you find OVCSD useful in your research, please consider citing our paper:
 
 ## 🙏 Acknowledgments
 
-Our implementation builds upon open-source multi-turn agent RL infrastructures, [ALFWorld](https://github.com/alfworld/alfworld), [WebShop](https://github.com/princeton-nlp/WebShop), and the fixed skill bank released by [SkillRL](https://arxiv.org/abs/2602.08234). We thank the authors for making their environments and resources publicly available.
+Our implementation builds upon open-source [verl-agent](https://github.com/langfengQ/verl-agent), [Qwen](https://github.com/QwenLM/Qwen),[ALFWorld](https://github.com/alfworld/alfworld), [WebShop](https://github.com/princeton-nlp/WebShop), and the fixed skill bank released by [SkillRL](https://arxiv.org/abs/2602.08234). We thank the authors for making their environments and resources publicly available.
