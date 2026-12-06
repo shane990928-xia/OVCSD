@@ -18,7 +18,7 @@
 ---
 
 ## 🔥 News
-- **[2026]** 🎉 **OVCSD** has been accepted to **AAAI 2027**! Camera-ready paper and training/evaluation code are available in this repository.
+- **[2026.12]** 🎉 **OVCSD** has been accepted to **AAAI 2027**! Camera-ready paper and training/evaluation code are available in this repository.
 
 ---
 
