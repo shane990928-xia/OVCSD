@@ -78,47 +78,43 @@ Across **ALFWorld** and **WebShop** and three backbone scales—reasoning-enable
 
 ## 🛠️ Getting Started
 
-> **Note**: Update the script paths below if your local directory layout differs.
+The repository provides two entry points: the bundled verl recipe for ALFWorld and a standalone Transformers runner for WebShop. Run the commands below from the repository root.
 
-### 1. Environment Installation
+### 1. ALFWorld paper recipe (verl)
 
-Our training pipeline builds upon **FSDP**, **vLLM** (rollout & teacher continuation), and **Ray** (parallel environment orchestration and prefix replay) on 8× NVIDIA A100-80GB GPUs.
+Use Linux, Python 3.12, and the CUDA 12.8 toolkit. The bundled training configuration uses eight GPUs.
 
 ```bash
 git clone https://github.com/shane990928-xia/OVCSD.git
 cd OVCSD
-
-conda create -n ovcsd python=3.10 -y
-conda activate ovcsd
-pip install -r requirements.txt
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip setuptools wheel ninja packaging psutil
+python -m pip install -r requirements-verl.txt
+MAX_JOBS=4 python -m pip install --no-build-isolation flash-attn==2.8.3
 ```
 
-Set up the **ALFWorld** (`valid_seen` & training environments) and **WebShop** interactive environments following their official data preparation instructions, and ensure the fixed SkillRL skill bank is placed under `data/skills/` (used solely during training-time teacher recovery).
-
-### 2. Training OVCSD
-
-Key OVCSD hyperparameters (shared across Qwen3-1.7B, Qwen2.5-3B, and Qwen2.5-7B):
-- Group size $K = 8$, minimum shared-prefix support $m_{\min} = 2$
-- Non-root teacher budget $N_T(v) = 4$, root fallback budget $N_T(v_{\mathrm{root}}) = 1$
-- Loss weights $\alpha_{\mathrm{div}} = 1.0$, $\lambda_{\mathrm{suf}} = 0.05$, local advantage scale $c_A = 1.0$, suffix top-$`k = 64`$, reference KL $\beta = 0.01$
+Set `MODEL_PATH` to the ALFWorld Qwen3-1.7B SFT checkpoint. If you do not already have it, rebuild it from the [released SkillRL ALFWorld SFT data](https://huggingface.co/datasets/Jianwen/SkillRL-SFT-Data):
 
 ```bash
-# Train OVCSD on ALFWorld (e.g., Qwen3-1.7B)
-bash scripts/train_ovcsd_alfworld.sh
-
-# Train OVCSD on WebShop (e.g., Qwen2.5-7B)
-bash scripts/train_ovcsd_webshop.sh
+bash scripts/rebuild_sft.sh
+export MODEL_PATH="$PWD/runs/sft/global_step_228"
 ```
 
-### 3. Standalone Skill-Free Evaluation
-
-All OVCSD checkpoints are evaluated strictly under the **skill-free** prompt (`c_∅`, no skill bank queried at test time):
+Download the ALFWorld assets and launch training:
 
 ```bash
-# Evaluate held-out ALFWorld / WebShop performance
-bash scripts/eval_skillfree.sh --checkpoint <path_to_checkpoint> --benchmark alfworld
-bash scripts/eval_skillfree.sh --checkpoint <path_to_checkpoint> --benchmark webshop
+export ALFWORLD_DATA="$PWD/assets/alfworld"
+mkdir -p "$ALFWORLD_DATA"
+alfworld-download --data-dir "$ALFWORLD_DATA"
+bash scripts/train_alfworld.sh
 ```
+
+The teacher uses the [bundled skill bank](memory_data/alfworld/claude_style_skills.json) during training-time recovery. See the [training configuration](recipe/skill_sd/config/skill_sd_trainer.yaml) and the [single-update verification guide](docs/reproduction.md) for a shorter reproduction check.
+
+### 2. WebShop standalone runner (Transformers)
+
+Follow the [Transformers runner guide](docs/transformers.md) for WebShop benchmark setup, training, and skill-free evaluation. The standalone runner uses a separate setup from the ALFWorld verl recipe.
 
 ---
 
